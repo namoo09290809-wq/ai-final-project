@@ -87,6 +87,26 @@
   .orig:hover{background:#c9e2ff}
   .src{margin-left:10px; font-size:13px; color:var(--muted)}
 
+
+  /* AI에게 묻기 */
+  .askai{margin-top:16px; padding:16px 18px; border-radius:14px; background:var(--weak-bg)}
+  .askai label{display:block; font-size:15px; font-weight:600; color:var(--weak-fg); margin-bottom:8px}
+  .askai .row{display:flex; gap:8px}
+  .askai input{flex:1; min-width:0; height:48px; padding:0 14px; border:0; border-radius:12px; background:var(--canvas); color:var(--fg); font:inherit; font-size:16px}
+  .askai input::placeholder{color:var(--muted)}
+  .askai input:focus{outline:none; box-shadow:inset 0 0 0 2px var(--primary)}
+  .askai .go{flex:none; height:48px; padding:0 18px; border:0; border-radius:14px; background:var(--primary); color:#fff; font-size:16px; font-weight:600; cursor:pointer}
+  .askai .go:hover{background:var(--primary-hover)}
+  .askai .go:active{transform:scale(.96)}
+  .askai .go:disabled{background:var(--grey300); transform:none; cursor:default}
+  .askai .go:focus-visible{outline:none; box-shadow:0 0 0 1px #8ac0ff,0 0 0 3px #b8d9ff}
+  .askai .help{margin-top:8px; font-size:13px; line-height:19.5px; color:var(--grey600)}
+  .ans{margin-top:12px; padding:16px; border-radius:12px; background:var(--canvas); font-size:15px; line-height:24px; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere}
+  .ans.q{color:var(--weak-fg); font-weight:600}
+  .ans.wait{color:var(--grey600)}
+  .ans.err{color:var(--danger)}
+  .ans .warn{display:block; margin-top:10px; font-size:13px; color:var(--warn); white-space:normal}
+
   /* 지난 공모전 */
   .past .item{opacity:.55}
   .past .dday{background:var(--surface); color:var(--grey600)}
@@ -94,6 +114,7 @@
   .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; line-height:19.5px}
 
   @media (max-width:520px){
+    .askai .row{flex-direction:column}
     .wrap{padding:28px 20px 48px}
     h1{font-size:26px; line-height:35px}
     .more{padding-left:0}
@@ -126,7 +147,7 @@
 
   <footer class="foot">
     마감일과 참가 자격은 주최 측이 바꿀 수 있어요. 지원하기 전에 꼭 [원문 보기]로 공고를 다시 확인해 주세요.<br>
-    이 페이지는 아무것도 입력받거나 저장하지 않습니다.
+    "AI에게 묻기"에 적은 내용은 답을 만드는 데에만 쓰고 저장하지 않습니다. 이름·연락처·학번은 적지 마세요.
   </footer>
 </main>
 
@@ -183,8 +204,58 @@ function 한줄(c, past) {
   if (c.fit) more.append(el("p", "fit", c.fit));
   const a = el("a", "orig", "원문 보기"); a.href = c.url; a.target = "_blank"; a.rel = "noopener";
   more.append(a, el("span", "src", `${c.source || ""} · ${c.verified || ""} 확인`));
+  if (!past) more.append(묻기칸(c));
   item.append(btn, more);
   return item;
+}
+
+
+// ── AI에게 묻기: 공고 내용 + 내 상황을 /api/ask 에 보내 참가 가능 여부와 준비 일정을 받는다.
+function 한글날짜(iso, 시각없음) {
+  const d = new Date(iso), w = "일월화수목금토"[d.getDay()];
+  const hm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+  return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일(${w})` + (시각없음 ? "" : " " + hm);
+}
+function 공고글(c) {
+  const 줄 = [c.name, "주최: " + c.host];
+  if (c.deadline) 줄.push("접수 기간: " + (c.opened ? 한글날짜(c.opened, true) + " ~ " : "") + 한글날짜(c.deadline, c.no_time) + "까지");
+  [["참가 자격", c.who], ["팀 구성", c.team], ["주제", c.what], ["제출물", c.submit], ["시상", c.prize]]
+    .forEach(([k, v]) => { if (v) 줄.push(k + ": " + v); });
+  return 줄.join("\n");
+}
+function 묻기칸(c) {
+  const box = el("div", "askai");
+  const id = "s-" + Math.random().toString(36).slice(2, 8);
+  const lab = el("label", null, "AI에게 참가 가능 여부 묻기"); lab.htmlFor = id;
+  const row = el("div", "row");
+  const inp = el("input"); inp.id = id; inp.type = "text"; inp.maxLength = 300; inp.autocomplete = "off";
+  inp.placeholder = "예) 컴퓨터공학과 1학년, 파이썬 조금, 혼자 나가고 싶음";
+  const go = el("button", "go", "묻기"); go.type = "button";
+  row.append(inp, go);
+  const help = el("div", "help", "학년과 혼자/팀(몇 명)을 적어 주세요. 무료 AI가 공고와 비교해 참가 가능 여부와 마감까지 할 일을 알려 드려요. 적은 내용은 저장하지 않아요.");
+  const ans = el("div", "ans"); ans.hidden = true;
+  box.append(lab, row, help, ans);
+
+  async function 보내기() {
+    const 상황 = inp.value.trim();
+    if (!상황) { inp.focus(); return; }
+    go.disabled = true; ans.hidden = false; ans.className = "ans wait"; ans.textContent = "AI가 공고를 읽고 있어요… (보통 10~20초)";
+    const t = new Date();
+    const 오늘 = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+    try {
+      const r = await fetch("/api/ask", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ 공고: 공고글(c), 상황, 오늘 }) });
+      const d = await r.json();
+      if (d.상태 === "물음") { ans.className = "ans q"; ans.textContent = d.내용 + "\n→ 위 칸에 보태고 다시 눌러 주세요."; }
+      else if (d.상태 === "답") {
+        ans.className = "ans"; ans.textContent = d.내용;
+        if (d.검토 && d.검토.판정 !== "통과") { const w = el("span", "warn", "AI 점검에서 걸린 곳이 있어요(" + (d.검토.이유 || "") + "). 원문과 꼭 대조해 보세요."); ans.append(w); }
+      } else { ans.className = "ans err"; ans.textContent = d.내용 || "지금은 답할 수 없어요. 잠시 뒤 다시 시도해 주세요."; }
+    } catch { ans.className = "ans err"; ans.textContent = "연결에 실패했어요. 잠시 뒤 다시 시도해 주세요."; }
+    finally { go.disabled = false; }
+  }
+  go.addEventListener("click", 보내기);
+  inp.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) 보내기(); });
+  return box;
 }
 
 const 순위 = { ok: 0, check: 1, no: 2 };
