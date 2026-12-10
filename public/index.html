@@ -14,6 +14,7 @@
     --ok:#029359; --ok-soft:#f0faf6; --warn:#e45600; --warn-soft:#fff3e0; --danger:#e42939; --danger-soft:#ffeeee;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0}
   body{
     background:var(--canvas); color:var(--fg);
@@ -31,14 +32,45 @@
   h1{font-size:30px; line-height:40px; font-weight:700; letter-spacing:-.6px; margin:0 0 10px; word-break:keep-all}
   .desc{color:var(--body); font-size:17px; line-height:25.5px; margin:0 0 24px; word-break:keep-all}
 
+  /* 내 프로젝트 입력창 */
+  .proj{background:var(--grey50); border-radius:20px; padding:20px; margin-bottom:24px}
+  .proj label{display:block; font-size:17px; line-height:25.5px; font-weight:700; color:var(--fg); margin-bottom:4px}
+  .proj .sub{font-size:14px; line-height:21px; color:var(--grey600); margin:0 0 12px}
+  .proj textarea{width:100%; min-height:104px; resize:vertical; padding:14px 16px; border:0; border-radius:14px; background:var(--canvas); color:var(--fg); font:inherit; font-size:16px; line-height:24px}
+  .proj textarea::placeholder{color:var(--muted)}
+  .proj textarea:focus{outline:none; box-shadow:inset 0 0 0 2px var(--primary)}
+  .proj .bar{display:flex; align-items:center; gap:12px; margin-top:12px}
+  .proj .hint{font-size:13px; color:var(--muted); margin-right:auto}
+  .big{height:56px; padding:0 24px; border:0; border-radius:16px; background:var(--primary); color:#fff; font-size:17px; font-weight:600; cursor:pointer; transition:transform .1s, background .15s}
+  .big:hover{background:var(--primary-hover)}
+  .big:active{transform:scale(.96)}
+  .big:disabled{background:var(--grey300); transform:none; cursor:default}
+  .big:focus-visible{outline:none; box-shadow:0 0 0 1px #8ac0ff,0 0 0 3px #b8d9ff}
+
+  /* 추천 결과 */
+  .rec-sum{background:var(--grey50); border-radius:16px; padding:18px 20px; font-size:15px; line-height:24px; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere}
+  .rec-h{font-size:20px; line-height:29px; font-weight:700; margin:28px 0 10px}
+  .rec-h:first-child{margin-top:0}
+  .pick{border:1px solid var(--border); border-radius:16px; padding:16px 18px; margin-bottom:10px}
+  .pick .name{margin:2px 0 8px}
+  .pick p{margin:4px 0 0; font-size:15px; line-height:22.5px; color:var(--body); word-break:keep-all}
+  .pick p b{color:var(--fg); font-weight:600; margin-right:6px}
+  .pick .acts{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap}
+  .lite{height:40px; padding:0 16px; border:0; border-radius:7px; background:var(--surface); color:var(--body); font-size:15px; font-weight:600; cursor:pointer}
+  .msg{padding:16px 18px; border-radius:14px; font-size:15px; line-height:22.5px; white-space:pre-wrap}
+  .msg.q{background:var(--weak-bg); color:var(--weak-fg); font-weight:600}
+  .msg.wait{background:var(--surface); color:var(--grey600)}
+  .msg.err{background:var(--danger-soft); color:var(--danger)}
+
   /* 탭 */
-  .tabs{display:flex; gap:4px; background:var(--surface); padding:4px; border-radius:14px; margin-bottom:20px}
+  .navbar{position:sticky; top:56px; z-index:4; background:var(--canvas); padding:8px 0 4px; margin:0 -20px 16px; padding-left:20px; padding-right:20px}
+  .tabs{display:flex; gap:4px; background:var(--surface); padding:4px; border-radius:14px}
   .tab{flex:1; height:44px; border:0; border-radius:10px; background:transparent; color:var(--grey600); font-size:16px; font-weight:600; cursor:pointer}
   .tab b{margin-left:4px; color:var(--primary)}
   .tab.on{background:var(--canvas); color:var(--fg)}
 
   /* 기준 상자 */
-  details.guide{background:var(--grey50); border-radius:16px; padding:0 20px; margin-bottom:20px}
+  details.guide{background:var(--grey50); border-radius:16px; padding:0 20px; margin-bottom:12px}
   details.guide summary{cursor:pointer; list-style:none; padding:16px 0; font-weight:600; font-size:15px; color:var(--body)}
   details.guide summary::-webkit-details-marker{display:none}
   details.guide summary::after{content:"펼치기"; float:right; font-size:13px; color:var(--muted); font-weight:500}
@@ -47,8 +79,9 @@
   .guide ul{margin:0 0 14px; padding-left:18px; font-size:14px; line-height:21px; color:var(--body)}
 
   /* 분야 버튼 */
-  .areas{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:28px}
-  .area{height:38px; padding:0 14px; border:0; border-radius:10px; background:var(--surface); color:var(--body); font-size:15px; font-weight:600; cursor:pointer}
+  .areas{display:flex; gap:8px; overflow-x:auto; padding:12px 0 8px; scrollbar-width:none}
+  .areas::-webkit-scrollbar{display:none}
+  .area{flex:none; height:38px; padding:0 14px; border:0; border-radius:10px; background:var(--surface); color:var(--body); font-size:15px; font-weight:600; cursor:pointer}
   .area span{margin-left:4px; color:var(--muted); font-weight:500}
   .area.on{background:var(--fg); color:#fff}
   .area.on span{color:var(--grey400)}
@@ -114,6 +147,8 @@
   .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; line-height:19.5px}
 
   @media (max-width:520px){
+    .proj .hint{display:none}
+    .proj .big{width:100%}
     .askai .row{flex-direction:column}
     .wrap{padding:28px 20px 48px}
     h1{font-size:26px; line-height:35px}
@@ -133,17 +168,29 @@
 
 <main class="wrap">
   <h1>지금 나갈 수 있는<br>SW·AI 공모전</h1>
-  <p class="desc">대학 1학년이 참가할 수 있는 SW·AI 공모전과 해커톤을 모았어요. 마감이 가까운 순서로 보여 드려요. 원문을 직접 열어 확인한 것만 올립니다.</p>
+  <p class="desc">대학 1학년이 참가할 수 있는 SW·AI 공모전과 해커톤을 모았어요. 원문을 직접 열어 확인한 것만 올립니다.</p>
 
-  <nav class="tabs" role="tablist">
-    <button class="tab on" data-tab="open" role="tab" type="button">접수 중<b id="n-open">0</b></button>
-    <button class="tab" data-tab="past" role="tab" type="button">지난 공모전<b id="n-past">0</b></button>
-  </nav>
+  <section class="proj">
+    <label for="pj">내 프로젝트로 공모전 찾기</label>
+    <p class="sub">해 본 프로젝트·과제를 적으면 무료 AI가 지원서에 쓰기 좋게 정리하고, 지금 접수 중인 공모전 중 맞는 것을 골라 드려요.</p>
+    <textarea id="pj" maxlength="3000" placeholder="예) 파이썬 수업 과제로 학교 식단표를 알려 주는 카카오톡 챗봇을 혼자 만들었어요. 학과 친구 20명이 2주 동안 써 봤어요."></textarea>
+    <div class="bar"><span class="hint">Ctrl + Enter · 적은 내용은 저장하지 않아요</span><button class="big" id="pj-go" type="button">정리하고 추천받기</button></div>
+  </section>
 
-  <details class="guide"><summary>어떤 기준으로 골랐나요?</summary><div id="guide-body"></div></details>
+  <div class="navbar">
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="rec" role="tab" type="button" hidden>추천 결과</button>
+      <button class="tab on" data-tab="open" role="tab" type="button">접수 중<b id="n-open">0</b></button>
+      <button class="tab" data-tab="past" role="tab" type="button">지난 공모전<b id="n-past">0</b></button>
+    </nav>
+    <div class="areas" id="areas"></div>
+  </div>
 
-  <div class="areas" id="areas"></div>
-  <div id="list"></div>
+  <div id="panel-rec" hidden></div>
+  <div id="panel-list">
+    <details class="guide"><summary>어떤 기준으로 골랐나요?</summary><div id="guide-body"></div></details>
+    <div id="list"></div>
+  </div>
 
   <footer class="foot">
     마감일과 참가 자격은 주최 측이 바꿀 수 있어요. 지원하기 전에 꼭 [원문 보기]로 공고를 다시 확인해 주세요.<br>
@@ -192,7 +239,11 @@ function 한줄(c, past) {
   chev.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
   btn.append(dd, main, chev);
   btn.setAttribute("aria-expanded", "false");
-  btn.addEventListener("click", () => { item.classList.toggle("open"); btn.setAttribute("aria-expanded", item.classList.contains("open")); });
+  btn.addEventListener("click", () => {
+    const 열림 = !item.classList.contains("open");
+    document.querySelectorAll(".item.open").forEach((x) => { x.classList.remove("open"); x.querySelector("button").setAttribute("aria-expanded", "false"); });
+    if (열림) { item.classList.add("open"); btn.setAttribute("aria-expanded", "true"); 위로(item); }
+  });
 
   const more = el("div", "more");
   const dl = el("dl");
@@ -258,14 +309,67 @@ function 묻기칸(c) {
   return box;
 }
 
+function 위로(node) {
+  const y = node.getBoundingClientRect().top + window.scrollY - (document.querySelector(".navbar").offsetHeight + 64);
+  window.scrollTo({ top: Math.max(0, y), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
+function 목록으로(이름) {
+  tab = "open"; area = "전체"; 그리기();
+  const t = [...document.querySelectorAll(".item")].find((x) => x.querySelector(".name").textContent === 이름);
+  if (t) t.querySelector("button").click();
+}
+
+// ── 내 프로젝트 정리 + 공모전 추천
+function 추천그리기(d) {
+  const P = $("panel-rec"); P.innerHTML = "";
+  if (d.상태 !== "답") { P.append(el("div", "msg " + (d.상태 === "물음" ? "q" : d.상태 === "대기" ? "wait" : "err"), d.내용)); return; }
+  P.append(el("h2", "rec-h", "내 프로젝트 정리"), el("div", "rec-sum", d.정리));
+  P.append(el("h2", "rec-h", "이 프로젝트로 나가 볼 만한 공모전"));
+  if (!d.추천.length) P.append(el("div", "msg wait", "지금 접수 중인 공모전 중에는 딱 맞는 게 없어요. '접수 중' 탭에서 직접 둘러보세요."));
+  d.추천.forEach((c) => {
+    const box = el("div", "pick");
+    const left = 남은날(c.deadline);
+    const dd = el("span", "dday" + (left != null && left <= 7 ? " soon" : ""), left == null ? "상시" : left === 0 ? "D-day" : "D-" + left);
+    const fit = el("span", "t " + (c.fit === "high" ? "ok" : "check"), c.fit === "high" ? "잘 맞음" : "조금 바꾸면 가능");
+    fit.style.marginLeft = "6px";
+    box.append(dd, fit, el("div", "host", c.host), el("div", "name", c.name));
+    if (c.why) { const p = el("p"); p.append(el("b", null, "왜 맞나요"), c.why); box.append(p); }
+    if (c.how) { const p = el("p"); p.append(el("b", null, "보탤 것"), c.how); box.append(p); }
+    const acts = el("div", "acts");
+    const more = el("button", "lite", "공고 자세히 보기"); more.type = "button"; more.addEventListener("click", () => 목록으로(c.name));
+    const a = el("a", "orig", "원문 보기"); a.href = c.url; a.target = "_blank"; a.rel = "noopener"; a.style.marginTop = "0";
+    acts.append(more, a); box.append(acts); P.append(box);
+  });
+  P.append(el("p", "fit", "AI가 적은 내용만으로 정리했어요. 지원서에 쓰기 전에 사실과 맞는지 꼭 확인하세요."));
+}
+async function 추천받기() {
+  const 프로젝트 = $("pj").value.trim();
+  if (!프로젝트) { $("pj").focus(); return; }
+  $("pj-go").disabled = true;
+  tab = "rec"; 그리기(); 추천그리기({ 상태: "대기", 내용: "AI가 프로젝트를 정리하고 공모전을 고르고 있어요… (보통 10~20초)" });
+  try {
+    const r = await fetch("/api/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ 프로젝트 }) });
+    const d = await r.json();
+    if (d.상태 === "물음") d.내용 += "\n→ 위 칸에 보태고 다시 눌러 주세요.";
+    추천그리기(d);
+  } catch { 추천그리기({ 상태: "오류", 내용: "연결에 실패했어요. 잠시 뒤 다시 시도해 주세요." }); }
+  finally { $("pj-go").disabled = false; 위로($("panel-rec")); }
+}
+$("pj-go").addEventListener("click", 추천받기);
+$("pj").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") 추천받기(); });
+
 const 순위 = { ok: 0, check: 1, no: 2 };
 const 접수중정렬 = (a, b) => (순위[a.elig] ?? 1) - (순위[b.elig] ?? 1) || (new Date(a.deadline || "2100-01-01") - new Date(b.deadline || "2100-01-01"));
 
 function 그리기() {
-  const all = data.contests || [];
+  const all = (data && data.contests) || [];
   const open = all.filter((c) => !마감됨(c)), past = all.filter(마감됨);
   $("n-open").textContent = open.length; $("n-past").textContent = past.length;
   document.querySelectorAll(".tab").forEach((t) => { const on = t.dataset.tab === tab; t.classList.toggle("on", on); t.setAttribute("aria-selected", on); });
+  const 추천중 = tab === "rec";
+  if (추천중) document.querySelector('[data-tab="rec"]').hidden = false;
+  $("panel-rec").hidden = !추천중; $("panel-list").hidden = 추천중; $("areas").hidden = 추천중;
+  if (추천중 || !data) return;
   const 대상 = tab === "open" ? open : past;
 
   $("areas").innerHTML = "";
@@ -273,7 +377,7 @@ function 그리기() {
     const n = a === "전체" ? 대상.length : 대상.filter((c) => (c.areas || [])[0] === a).length;
     const b = el("button", "area" + (a === area ? " on" : ""), a); b.type = "button";
     b.append(el("span", null, n));
-    b.addEventListener("click", () => { area = a; 그리기(); });
+    b.addEventListener("click", () => { area = a; 그리기(); 위로($("panel-list")); });
     $("areas").append(b);
   });
 
@@ -291,7 +395,7 @@ function 그리기() {
 }
 
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
-  tab = t.dataset.tab; area = "전체"; history.replaceState(null, "", "#" + tab); 그리기();
+  tab = t.dataset.tab; area = "전체"; if (tab !== "rec") history.replaceState(null, "", "#" + tab); 그리기(); 위로(tab === "rec" ? $("panel-rec") : $("panel-list"));
 }));
 
 fetch("/data/contests.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
