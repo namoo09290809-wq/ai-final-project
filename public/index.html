@@ -62,6 +62,45 @@
   .msg.wait{background:var(--surface); color:var(--grey600)}
   .msg.err{background:var(--danger-soft); color:var(--danger)}
 
+  /* 프로필 */
+  .top-r{display:flex; align-items:center; gap:8px}
+  .pbtn{display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 12px 0 8px; border:0; border-radius:10px; background:var(--surface); color:var(--fg); font-size:14px; font-weight:600; cursor:pointer}
+  .pbtn .av{width:24px; height:24px; border-radius:50%; background:var(--grey300); color:#fff; display:inline-flex; align-items:center; justify-content:center}
+  .pbtn.set .av{background:var(--primary)}
+  .pbtn:focus-visible{outline:none; box-shadow:0 0 0 1px #8ac0ff,0 0 0 3px #b8d9ff}
+  dialog.sheet{border:0; border-radius:20px; padding:0; width:min(480px, calc(100vw - 32px)); max-height:calc(100vh - 48px); color:var(--fg)}
+  dialog.sheet::backdrop{background:rgba(0,12,30,.45)}
+  .sheet form{padding:24px}
+  .sheet h2{font-size:22px; line-height:31px; margin:0 0 4px}
+  .sheet .sub{font-size:14px; line-height:21px; color:var(--grey600); margin:0 0 20px}
+  .fld{margin-bottom:18px}
+  .fld>label,.fld>.lb{display:block; font-size:15px; font-weight:600; color:var(--body); margin-bottom:8px}
+  .fld input[type=text],.fld select{width:100%; height:48px; padding:0 14px; border:0; border-radius:12px; background:var(--surface); color:var(--fg); font:inherit; font-size:16px}
+  .fld input[type=text]:focus,.fld select:focus{outline:none; box-shadow:inset 0 0 0 2px var(--primary); background:var(--canvas)}
+  .checks{display:flex; flex-wrap:wrap; gap:8px}
+  .checks label{display:inline-flex; align-items:center; height:38px; padding:0 14px; border-radius:10px; background:var(--surface); color:var(--body); font-size:15px; font-weight:600; cursor:pointer}
+  .checks input{position:absolute; opacity:0; pointer-events:none}
+  .checks input:checked+span{color:#fff}
+  .checks label:has(input:checked){background:var(--fg); color:#fff}
+  .checks label:has(input:focus-visible){box-shadow:0 0 0 1px #8ac0ff,0 0 0 3px #b8d9ff}
+  .sheet .btns{display:flex; gap:8px; margin-top:8px}
+  .sheet .btns .big{flex:1}
+  .sheet .note2{font-size:13px; line-height:19.5px; color:var(--muted); margin:14px 0 0}
+  .pinfo{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--grey600); margin:0 0 10px}
+  .pinfo button{border:0; background:none; color:var(--weak-fg); font:inherit; font-size:13px; font-weight:600; cursor:pointer; padding:0}
+  .toast{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--fg); color:#fff; font-size:15px; font-weight:600; padding:12px 18px; border-radius:12px; z-index:20}
+  .t.star{background:var(--weak-bg); color:var(--weak-fg)}
+
+  /* 파일 넣기 */
+  .files{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+  .fchip{display:inline-flex; align-items:center; gap:6px; max-width:100%; height:32px; padding:0 6px 0 12px; border-radius:8px; background:var(--canvas); font-size:13px; color:var(--body)}
+  .fchip span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .fchip.bad{color:var(--danger)}
+  .fchip button{border:0; background:none; color:var(--muted); font-size:16px; cursor:pointer; padding:0 4px}
+  .attach{height:40px; padding:0 14px; border:0; border-radius:7px; background:var(--canvas); color:var(--weak-fg); font-size:15px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px}
+  .attach:hover{background:var(--weak-bg)}
+  .proj.drag{box-shadow:inset 0 0 0 2px var(--primary)}
+
   /* 탭 */
   .navbar{position:sticky; top:56px; z-index:4; background:var(--canvas); padding:8px 0 4px; margin:0 -20px 16px; padding-left:20px; padding-right:20px}
   .tabs{display:flex; gap:4px; background:var(--surface); padding:4px; border-radius:14px}
@@ -147,6 +186,8 @@
   .foot{margin-top:48px; padding-top:20px; border-top:1px solid var(--border); color:var(--muted); font-size:13px; line-height:19.5px}
 
   @media (max-width:520px){
+    .upd{display:none}
+    .proj .bar{flex-wrap:wrap}
     .proj .hint{display:none}
     .proj .big{width:100%}
     .askai .row{flex-direction:column}
@@ -162,7 +203,10 @@
 <header class="top">
   <div class="top-in">
     <div class="brand"><span class="dot"></span>1학년 공모전 모음</div>
-    <span class="upd" id="upd">불러오는 중</span>
+    <div class="top-r">
+      <span class="upd" id="upd">불러오는 중</span>
+      <button class="pbtn" id="pbtn" type="button" aria-haspopup="dialog"><span class="av"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><span id="pname">프로필</span></button>
+    </div>
   </div>
 </header>
 
@@ -170,11 +214,34 @@
   <h1>지금 나갈 수 있는<br>SW·AI 공모전</h1>
   <p class="desc">대학 1학년이 참가할 수 있는 SW·AI 공모전과 해커톤을 모았어요. 원문을 직접 열어 확인한 것만 올립니다.</p>
 
-  <section class="proj">
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-h">
+    <form method="dialog" id="pform">
+      <h2 id="sheet-h">내 프로필</h2>
+      <p class="sub">적어 두면 공모전 목록이 내 관심 분야 순으로 바뀌고, AI에게 물을 때 자동으로 같이 보내요.</p>
+      <div class="fld"><label for="p-grade">학년</label>
+        <select id="p-grade"><option value="">선택 안 함</option><option>1학년</option><option>2학년</option><option>3학년</option><option>4학년</option><option>휴학생</option></select></div>
+      <div class="fld"><label for="p-major">전공</label><input type="text" id="p-major" maxlength="40" placeholder="예) 컴퓨터공학과"></div>
+      <div class="fld"><label for="p-team">참가 방식</label>
+        <select id="p-team"><option value="">선택 안 함</option><option>혼자</option><option>2명 팀</option><option>3명 팀</option><option>4명 이상 팀</option><option>혼자·팀 상관없음</option></select></div>
+      <div class="fld"><span class="lb">관심 분야</span><div class="checks" id="p-areas"></div></div>
+      <div class="fld"><label for="p-skill">할 줄 아는 것</label><input type="text" id="p-skill" maxlength="120" placeholder="예) 파이썬 기초, 캔바, 영상 편집"></div>
+      <div class="btns"><button class="lite" type="button" id="p-clear">지우기</button><button class="big" type="submit" value="save">저장</button></div>
+      <p class="note2">프로필은 이 브라우저에만 저장돼요. 서버에는 저장하지 않고, AI에게 물을 때만 같이 보내요. 이름·연락처·학번은 적지 마세요.</p>
+    </form>
+  </dialog>
+
+  <section class="proj" id="proj">
     <label for="pj">내 프로젝트로 공모전 찾기</label>
     <p class="sub">해 본 프로젝트·과제를 적으면 무료 AI가 지원서에 쓰기 좋게 정리하고, 지금 접수 중인 공모전 중 맞는 것을 골라 드려요.</p>
+    <div class="pinfo" id="pinfo" hidden></div>
     <textarea id="pj" maxlength="3000" placeholder="예) 파이썬 수업 과제로 학교 식단표를 알려 주는 카카오톡 챗봇을 혼자 만들었어요. 학과 친구 20명이 2주 동안 써 봤어요."></textarea>
-    <div class="bar"><span class="hint">Ctrl + Enter · 적은 내용은 저장하지 않아요</span><button class="big" id="pj-go" type="button">정리하고 추천받기</button></div>
+    <div class="files" id="files"></div>
+    <div class="bar">
+      <button class="attach" id="attach" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.6 7"/></svg>파일 넣기</button>
+      <input type="file" id="fileinp" multiple hidden accept=".txt,.md,.csv,.json,.ipynb,.py,.js,.ts,.java,.c,.cpp,.html,.pdf,.docx,.pptx">
+      <span class="hint">PDF·Word·PPT·텍스트·코드, 3개까지 · 저장하지 않아요</span>
+      <button class="big" id="pj-go" type="button">정리하고 추천받기</button>
+    </div>
   </section>
 
   <div class="navbar">
@@ -194,7 +261,7 @@
 
   <footer class="foot">
     마감일과 참가 자격은 주최 측이 바꿀 수 있어요. 지원하기 전에 꼭 [원문 보기]로 공고를 다시 확인해 주세요.<br>
-    "AI에게 묻기"에 적은 내용은 답을 만드는 데에만 쓰고 저장하지 않습니다. 이름·연락처·학번은 적지 마세요.
+    AI에게 보낸 글과 파일은 답을 만드는 데에만 쓰고 서버에 저장하지 않습니다. 프로필은 이 브라우저에만 저장돼요. 이름·연락처·학번은 적지 마세요.
   </footer>
 </main>
 
@@ -202,6 +269,62 @@
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 let data = null, tab = "open", area = "전체";
+
+// ── 프로필 (이 브라우저 localStorage 에만 저장)
+const 프로필키 = "contest_profile_v1";
+let 프로필 = (() => { try { return JSON.parse(localStorage.getItem(프로필키)) || {}; } catch { return {}; } })();
+const 프로필있음 = () => !!(프로필.grade || 프로필.major || 프로필.team || 프로필.skill || (프로필.areas || []).length);
+function 프로필글() {
+  if (!프로필있음()) return "";
+  const z = [];
+  if (프로필.major || 프로필.grade) z.push([프로필.major, 프로필.grade].filter(Boolean).join(" "));
+  if (프로필.team) z.push(프로필.team + "로 참가");
+  if (프로필.skill) z.push("할 줄 아는 것: " + 프로필.skill);
+  if ((프로필.areas || []).length) z.push("관심 분야: " + 프로필.areas.join(", "));
+  return z.join(", ");
+}
+function 토스트(t) {
+  const x = el("div", "toast", t); x.setAttribute("role", "status"); document.body.append(x);
+  setTimeout(() => x.remove(), 2400);
+}
+function 프로필표시() {
+  const on = 프로필있음();
+  $("pbtn").classList.toggle("set", on);
+  $("pname").textContent = on ? ([프로필.grade, 프로필.team].filter(Boolean).join(" · ") || "내 프로필") : "프로필";
+  $("pinfo").hidden = !on; $("pinfo").innerHTML = "";
+  if (on) {
+    $("pinfo").append(el("span", null, "프로필 같이 보냄: " + 프로필글()));
+    const b = el("button", null, "고치기"); b.type = "button"; b.addEventListener("click", 프로필열기); $("pinfo").append(b);
+  }
+}
+function 프로필열기() {
+  $("p-grade").value = 프로필.grade || ""; $("p-major").value = 프로필.major || "";
+  $("p-team").value = 프로필.team || ""; $("p-skill").value = 프로필.skill || "";
+  $("p-areas").innerHTML = "";
+  ((data && data.areas) || []).forEach((a) => {
+    const l = el("label"); const i = el("input"); i.type = "checkbox"; i.value = a; i.checked = (프로필.areas || []).includes(a);
+    l.append(i, el("span", null, a)); $("p-areas").append(l);
+  });
+  $("sheet").showModal();
+}
+$("pbtn").addEventListener("click", 프로필열기);
+$("pform").addEventListener("submit", () => {
+  프로필 = {
+    grade: $("p-grade").value, major: $("p-major").value.trim(), team: $("p-team").value, skill: $("p-skill").value.trim(),
+    areas: [...$("p-areas").querySelectorAll("input:checked")].map((i) => i.value),
+  };
+  try { localStorage.setItem(프로필키, JSON.stringify(프로필)); } catch {}
+  프로필표시(); area = (프로필.areas || []).length ? "★ 내 관심" : "전체";
+  if (tab === "rec") tab = "open";
+  그리기(); 토스트("프로필에 맞게 공모전 목록을 다시 정리했어요");
+});
+$("p-clear").addEventListener("click", () => {
+  프로필 = {}; try { localStorage.removeItem(프로필키); } catch {}
+  프로필표시(); area = "전체"; 그리기(); $("sheet").close(); 토스트("프로필을 지웠어요");
+});
+// 혼자 나가려는데 팀만 받는 대회인지 (공고의 '팀' 칸으로 간단히)
+const 혼자불가 = (c) => 프로필.team === "혼자" && /팀/.test(c.team || "") && !/개인|1인|혼자/.test(c.team || "");
+const 관심 = (c) => (프로필.areas || []).some((a) => (c.areas || []).includes(a));
 
 function 남은날(iso) {
   if (!iso) return null;
@@ -231,6 +354,8 @@ function 한줄(c, past) {
   const tags = el("div", "tags");
   const [et, ec] = 자격태그[c.elig] || 자격태그.check;
   if (!past) tags.append(el("span", "t " + ec, et));
+  if (!past && 관심(c)) tags.append(el("span", "t star", "★ 관심 분야"));
+  if (!past && 혼자불가(c)) tags.append(el("span", "t check", "팀만 참가 가능"));
   if (c.team) tags.append(el("span", "t", c.team));
   if (c.prize_short) tags.append(el("span", "t blue", c.prize_short));
   (c.areas || []).slice(1).forEach((a) => tags.append(el("span", "t", a)));
@@ -281,6 +406,7 @@ function 묻기칸(c) {
   const row = el("div", "row");
   const inp = el("input"); inp.id = id; inp.type = "text"; inp.maxLength = 300; inp.autocomplete = "off";
   inp.placeholder = "예) 컴퓨터공학과 1학년, 파이썬 조금, 혼자 나가고 싶음";
+  if (프로필있음()) inp.value = 프로필글();
   const go = el("button", "go", "묻기"); go.type = "button";
   row.append(inp, go);
   const help = el("div", "help", "학년과 혼자/팀(몇 명)을 적어 주세요. 무료 AI가 공고와 비교해 참가 가능 여부와 마감까지 할 일을 알려 드려요. 적은 내용은 저장하지 않아요.");
@@ -343,12 +469,15 @@ function 추천그리기(d) {
   P.append(el("p", "fit", "AI가 적은 내용만으로 정리했어요. 지원서에 쓰기 전에 사실과 맞는지 꼭 확인하세요."));
 }
 async function 추천받기() {
-  const 프로젝트 = $("pj").value.trim();
-  if (!프로젝트) { $("pj").focus(); return; }
+  const 글 = $("pj").value.trim();
+  const 좋은파일 = 첨부.filter((f) => f.text);
+  if (!글 && !좋은파일.length) { $("pj").focus(); return; }
+  const 몫 = Math.floor(6000 / Math.max(1, 좋은파일.length));
+  const 프로젝트 = [글, ...좋은파일.map((f) => `[첨부 파일: ${f.name}]\n${f.text.slice(0, 몫)}`)].filter(Boolean).join("\n\n");
   $("pj-go").disabled = true;
   tab = "rec"; 그리기(); 추천그리기({ 상태: "대기", 내용: "AI가 프로젝트를 정리하고 공모전을 고르고 있어요… (보통 10~20초)" });
   try {
-    const r = await fetch("/api/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ 프로젝트 }) });
+    const r = await fetch("/api/recommend", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ 프로젝트, 프로필: 프로필글() }) });
     const d = await r.json();
     if (d.상태 === "물음") d.내용 += "\n→ 위 칸에 보태고 다시 눌러 주세요.";
     추천그리기(d);
@@ -356,10 +485,79 @@ async function 추천받기() {
   finally { $("pj-go").disabled = false; 위로($("panel-rec")); }
 }
 $("pj-go").addEventListener("click", 추천받기);
+
+// ── 파일 넣기: 브라우저 안에서 글자만 뽑아 함께 보낸다 (파일 자체는 보내지 않음)
+let 첨부 = [];
+const 불러온 = {};
+function 스크립트(src) {
+  if (!불러온[src]) 불러온[src] = new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.append(s); });
+  return 불러온[src];
+}
+async function pdf글(buf) {
+  const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+  const doc = await pdfjs.getDocument({ data: buf }).promise;
+  let t = "";
+  for (let i = 1; i <= Math.min(doc.numPages, 20) && t.length < 12000; i++) {
+    const c = await (await doc.getPage(i)).getTextContent();
+    t += c.items.map((x) => x.str).join(" ") + "\n";
+  }
+  return t;
+}
+async function 오피스글(buf, 종류) {
+  await 스크립트("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js");
+  const zip = await JSZip.loadAsync(buf);
+  const 이름들 = 종류 === "docx" ? ["word/document.xml"]
+    : Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n)).sort((a, b) => parseInt(a.match(/\d+/)) - parseInt(b.match(/\d+/)));
+  let t = "";
+  for (const n of 이름들) {
+    const xml = await zip.file(n)?.async("string");
+    if (!xml) continue;
+    t += xml.replace(/<\/(w|a):p>/g, "\n").replace(/<[^>]+>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"') + "\n";
+  }
+  return t;
+}
+async function 글뽑기(f) {
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  if (f.size > 10 * 1024 * 1024) throw new Error("10MB 넘음");
+  if (ext === "pdf") return pdf글(await f.arrayBuffer());
+  if (ext === "docx" || ext === "pptx") return 오피스글(await f.arrayBuffer(), ext);
+  if (ext === "ipynb") { const j = JSON.parse(await f.text()); return (j.cells || []).map((c) => [].concat(c.source || []).join("")).join("\n\n"); }
+  if (["txt", "md", "csv", "json", "py", "js", "ts", "java", "c", "cpp", "html"].includes(ext)) return f.text();
+  throw new Error("지원 안 하는 형식");
+}
+function 파일그리기() {
+  $("files").innerHTML = "";
+  첨부.forEach((f, i) => {
+    const c = el("span", "fchip" + (f.err ? " bad" : ""));
+    c.append(el("span", null, f.err ? `${f.name} · ${f.err}` : f.text == null ? `${f.name} · 읽는 중…` : `${f.name} · ${f.text.length.toLocaleString()}자`));
+    const x = el("button", null, "×"); x.type = "button"; x.setAttribute("aria-label", f.name + " 빼기");
+    x.addEventListener("click", () => { 첨부.splice(i, 1); 파일그리기(); });
+    c.append(x); $("files").append(c);
+  });
+}
+async function 파일추가(list) {
+  for (const f of [...list]) {
+    if (첨부.length >= 3) { 토스트("파일은 3개까지 넣을 수 있어요"); break; }
+    const item = { name: f.name, text: null, err: "" };
+    첨부.push(item); 파일그리기();
+    try {
+      const t = (await 글뽑기(f)).replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+      if (!t) throw new Error("글자를 찾지 못함 (스캔 이미지일 수 있어요)");
+      item.text = t;
+    } catch (e) { item.err = e.message || "읽지 못함"; item.text = ""; }
+    파일그리기();
+  }
+}
+$("attach").addEventListener("click", () => $("fileinp").click());
+$("fileinp").addEventListener("change", (e) => { 파일추가(e.target.files); e.target.value = ""; });
+["dragover", "dragenter"].forEach((t) => $("proj").addEventListener(t, (e) => { e.preventDefault(); $("proj").classList.add("drag"); }));
+["dragleave", "drop"].forEach((t) => $("proj").addEventListener(t, () => $("proj").classList.remove("drag")));
+$("proj").addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer.files.length) 파일추가(e.dataTransfer.files); });
 $("pj").addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") 추천받기(); });
 
 const 순위 = { ok: 0, check: 1, no: 2 };
-const 접수중정렬 = (a, b) => (순위[a.elig] ?? 1) - (순위[b.elig] ?? 1) || (new Date(a.deadline || "2100-01-01") - new Date(b.deadline || "2100-01-01"));
+const 접수중정렬 = (a, b) => (관심(b) - 관심(a)) || (혼자불가(a) - 혼자불가(b)) || (순위[a.elig] ?? 1) - (순위[b.elig] ?? 1) || (new Date(a.deadline || "2100-01-01") - new Date(b.deadline || "2100-01-01"));
 
 function 그리기() {
   const all = (data && data.contests) || [];
@@ -373,8 +571,11 @@ function 그리기() {
   const 대상 = tab === "open" ? open : past;
 
   $("areas").innerHTML = "";
-  ["전체", ...data.areas].forEach((a) => {
-    const n = a === "전체" ? 대상.length : 대상.filter((c) => (c.areas || [])[0] === a).length;
+  const 관심영역 = (프로필.areas || []).filter((a) => data.areas.includes(a));
+  if (area === "★ 내 관심" && !관심영역.length) area = "전체";
+  const 버튼들 = [...(관심영역.length ? ["★ 내 관심"] : []), "전체", ...data.areas];
+  버튼들.forEach((a) => {
+    const n = a === "전체" ? 대상.length : a === "★ 내 관심" ? 대상.filter(관심).length : 대상.filter((c) => (c.areas || [])[0] === a).length;
     const b = el("button", "area" + (a === area ? " on" : ""), a); b.type = "button";
     b.append(el("span", null, n));
     b.addEventListener("click", () => { area = a; 그리기(); 위로($("panel-list")); });
@@ -382,9 +583,11 @@ function 그리기() {
   });
 
   $("list").innerHTML = "";
-  (area === "전체" ? data.areas : [area]).forEach((g) => {
+  const 묶음순서 = [...관심영역, ...data.areas.filter((a) => !관심영역.includes(a))];
+  (area === "전체" || area === "★ 내 관심" ? 묶음순서 : [area]).forEach((g) => {
+    if (area === "★ 내 관심" && !관심영역.includes(g)) return;
     const 목록 = 대상.filter((c) => (c.areas || [])[0] === g);
-    if (area === "전체" && !목록.length) return;
+    if ((area === "전체" || area === "★ 내 관심") && !목록.length) return;
     const sec = el("section", "group" + (tab === "past" ? " past" : ""));
     sec.append(el("h2", null, g));
     if (!목록.length) sec.append(el("div", "empty", tab === "open" ? "지금 접수 중인 공모전이 없어요." : "지난 공모전이 없어요."));
@@ -395,7 +598,7 @@ function 그리기() {
 }
 
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
-  tab = t.dataset.tab; area = "전체"; if (tab !== "rec") history.replaceState(null, "", "#" + tab); 그리기(); 위로(tab === "rec" ? $("panel-rec") : $("panel-list"));
+  tab = t.dataset.tab; area = (프로필.areas || []).length ? "★ 내 관심" : "전체"; if (tab !== "rec") history.replaceState(null, "", "#" + tab); 그리기(); 위로(tab === "rec" ? $("panel-rec") : $("panel-list"));
 }));
 
 fetch("/data/contests.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => {
@@ -406,8 +609,9 @@ fetch("/data/contests.json", { cache: "no-cache" }).then((r) => r.json()).then((
     const ul = el("ul"); (g.items || []).forEach((i) => ul.append(el("li", null, i))); $("guide-body").append(ul);
   });
   tab = location.hash === "#past" ? "past" : "open";
-  그리기();
-}).catch(() => { $("upd").textContent = "불러오기 실패"; $("list").append(el("div", "empty", "목록을 불러오지 못했어요. 새로고침해 주세요.")); });
+  if ((프로필.areas || []).length) area = "★ 내 관심";
+  프로필표시(); 그리기();
+}).catch(() => { 프로필표시(); $("upd").textContent = "불러오기 실패"; $("list").append(el("div", "empty", "목록을 불러오지 못했어요. 새로고침해 주세요.")); });
 </script>
 </body>
 </html>
