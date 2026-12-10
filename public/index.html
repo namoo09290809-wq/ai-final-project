@@ -630,6 +630,20 @@ function 추천그리기(d) {
   const P = $("panel-rec"); P.innerHTML = "";
   if (d.상태 !== "답") { P.append(el("div", "msg " + (d.상태 === "물음" ? "q" : d.상태 === "대기" ? "wait" : "err"), d.내용)); return; }
   P.append(el("h2", "rec-h", "내 프로젝트 정리"), el("div", "rec-sum", d.정리));
+  const 칸 = (k) => { const m = d.정리.match(new RegExp("【" + k + "】\\s*([^\\n]*)")); const v = m ? m[1].trim() : ""; return /^(적지 않음|없음)$/.test(v) ? "" : v; };
+  const 추가 = el("button", "lite", "이 프로젝트를 프로필에 추가"); 추가.type = "button"; 추가.style.marginTop = "10px";
+  추가.addEventListener("click", () => {
+    const 새것 = { title: (칸("만든 것") || 칸("한 줄 소개")).slice(0, 80), period: "", desc: [칸("한 줄 소개"), 칸("결과·성과")].filter(Boolean).join(" ").slice(0, 300), role: 칸("내 역할").slice(0, 60) };
+    if (!새것.title) { 토스트("정리 결과에서 프로젝트 이름을 찾지 못했어요"); return; }
+    const 있던것 = 목록칸(프로필.projects);
+    if (있던것.some((x) => x.title === 새것.title)) { 토스트("이미 프로필에 있는 프로젝트예요"); return; }
+    const 기술 = [...new Set([...기술들(), ...칸("쓴 기술·도구").split(/[,·]/).map((x) => x.trim()).filter(Boolean)])];
+    프로필 = { ...프로필, projects: [...있던것, 새것], skill: 기술.join(", ") };
+    try { localStorage.setItem(프로필키, JSON.stringify(프로필)); } catch {}
+    프로필표시(); 추가.disabled = true; 추가.textContent = "프로필에 추가했어요";
+    토스트("프로필의 프로젝트 경험과 할 줄 아는 것에 넣었어요");
+  });
+  P.append(추가);
   P.append(el("h2", "rec-h", "이 프로젝트로 나가 볼 만한 공모전"));
   if (!d.추천.length) P.append(el("div", "msg wait", "지금 접수 중인 공모전 중에는 딱 맞는 게 없어요. '접수 중' 탭에서 직접 둘러보세요."));
   d.추천.forEach((c) => {
