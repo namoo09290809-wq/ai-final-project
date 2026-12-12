@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-13",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -218,7 +218,8 @@
       "source": "링커리어 공고 (신청: hackon.kr)",
       "verified": "2026-12-10",
       "team_min": 1,
-      "team_max": 1
+      "team_max": 1,
+      "closed": true
     },
     {
       "name": "2027 SNU ANCHOR 소형 자율드론 미션 챌린지",
