@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -153,7 +153,8 @@
       "source": "주최 페이지",
       "verified": "2026-12-10",
       "team_min": 1,
-      "team_max": 1
+      "team_max": 1,
+      "closed": true
     },
     {
       "name": "2026 전 국민 AI 공모전 'AI 불씨'",
@@ -241,7 +242,8 @@
       "source": "링커리어 공고",
       "verified": "2026-12-10",
       "team_min": 2,
-      "team_max": 4
+      "team_max": 4,
+      "closed": true
     },
     {
       "name": "생성형 AI 레드팀 챌린지",
