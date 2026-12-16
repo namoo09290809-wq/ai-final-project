@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -263,6 +263,136 @@
       "verified": "2026-12-10",
       "team_min": null,
       "team_max": null
+    },
+    {
+      "name": "월간 해커톤: HUMAN IN THE LOOP",
+      "host": "DACON (데이커)",
+      "areas": [
+        "앱·서비스 개발",
+        "해커톤",
+        "AI 개발"
+      ],
+      "opened": "2026-12-02T10:00:00+09:00",
+      "deadline": "2027-01-04T10:00:00+09:00",
+      "who": "데이커 회원 누구나",
+      "elig": "ok",
+      "elig_why": "학년·나이 제한이 없어 1학년도 참가할 수 있어요.",
+      "team": "1인 팀만 참가 가능",
+      "team_min": 1,
+      "team_max": 1,
+      "what": "AI를 활용해 데이커 대회 서비스나 대회 운영을 개선하는 아이디어를 기획하고 프로토타입까지 만들어요. 기획→UX/UI 설계→프로토타입→오프라인 발표 4단계로 진행돼요.",
+      "submit": "1차 기획서 PDF(20쪽 이내, 1/4 10:00) → 2차 UX/UI 설계서(1/12) → 3차 프로토타입 URL·설명자료(1/20) → 최종 발표자료(1/23)",
+      "prize": "상금 1,000,000원, 우수 참가자 데이콘 채용 전형 기회",
+      "prize_short": "100만 원",
+      "fit": "바이브코딩으로 웹 서비스를 만들어 보고 싶은 1학년에게 좋아요. 첫 단계는 기획서만 내면 돼요.",
+      "url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
+      "source": "데이커 대회 페이지",
+      "verified": "2026-12-16",
+      "closed": false
+    },
+    {
+      "name": "Kaggle Name That LLM",
+      "host": "Kaggle",
+      "areas": [
+        "AI 개발",
+        "데이터 분석",
+        "해외"
+      ],
+      "opened": "2026-10-14T09:00:00+09:00",
+      "deadline": "2027-01-07T08:59:00+09:00",
+      "who": "Kaggle 회원, 만 18세 이상(거주국 성년 기준 중 높은 나이)",
+      "elig": "ok",
+      "elig_why": "대학생이면 대부분 만 18세 이상이라 참가할 수 있어요. 생일이 늦으면 나이를 확인하세요.",
+      "team": "개인 또는 팀 (최대 인원은 대회 페이지 표기)",
+      "team_min": 1,
+      "team_max": null,
+      "what": "짧은 글을 보고 18개 최신 언어모델 중 어느 모델이 썼는지 맞히는 분류 모델을 만들어요.",
+      "submit": "Kaggle 노트북 제출(코드 대회, 실행 9시간 이내). 참가 등록 마감 1/7 08:59(한국 시간), 최종 제출 1/14 08:59",
+      "prize": "1~10위 각 $5,000",
+      "prize_short": "총 $50,000",
+      "fit": "파이썬과 텍스트 분류를 배워 보기 좋은 주제예요. 영어 공고예요.",
+      "url": "https://www.kaggle.com/competitions/name-that-llm",
+      "source": "Kaggle 대회 페이지",
+      "verified": "2026-12-16",
+      "closed": false
+    },
+    {
+      "name": "Kaggle Santa 2026 - The Elf Calculator",
+      "host": "Kaggle",
+      "areas": [
+        "AI 개발",
+        "알고리즘",
+        "해외"
+      ],
+      "opened": "2026-11-18T09:00:00+09:00",
+      "deadline": "2027-01-22T08:59:00+09:00",
+      "who": "Kaggle 회원, 만 18세 이상(거주국 성년 기준 중 높은 나이)",
+      "elig": "ok",
+      "elig_why": "대학생이면 대부분 만 18세 이상이라 참가할 수 있어요. 생일이 늦으면 나이를 확인하세요.",
+      "team": "개인 또는 팀 (최대 인원은 대회 페이지 표기)",
+      "team_min": 1,
+      "team_max": null,
+      "what": "사칙연산 4가지만으로 큰 목표 숫자를 만드는 가장 짧은 프로그램을 1,000개 퍼즐에 대해 찾는 알고리즘 대회예요.",
+      "submit": "CSV 제출. 참가 등록 마감 1/22 08:59(한국 시간), 최종 제출 1/29 08:59",
+      "prize": "1위 $12,000, 2위 $10,000, 3위 $10,000, 4위 $8,000, Rudolph Prize $10,000",
+      "prize_short": "총 $50,000",
+      "fit": "수학·알고리즘 퍼즐을 좋아하면 도전해 볼 만해요. 영어 공고예요.",
+      "url": "https://www.kaggle.com/competitions/santa-2026",
+      "source": "Kaggle 대회 페이지",
+      "verified": "2026-12-16",
+      "closed": false
+    },
+    {
+      "name": "YBM 부스터 AI영상 공모전",
+      "host": "YBM",
+      "areas": [
+        "AI 콘텐츠",
+        "영상"
+      ],
+      "opened": "2026-11-26T00:00:00+09:00",
+      "deadline": "2026-12-20T23:59:59+09:00",
+      "no_time": true,
+      "who": "만 14세 이상 누구나 (2012년 11월 26일 이전 출생자)",
+      "elig": "ok",
+      "elig_why": "나이 조건만 있어 1학년도 참가할 수 있어요.",
+      "team": "1인 1작품",
+      "team_min": 1,
+      "team_max": 1,
+      "what": "수능 영어 교재 '부스터'를 홍보하는 5~30초 AI 영상을 만들어요. 부스터 키비주얼을 1회 이상 꼭 넣어야 해요.",
+      "submit": "MP4 영상(5~30초, 1080p 이상) + AI 제작 과정 캡처 5장 + 인스타그램·유튜브 게시 URL",
+      "prize": "총 500만 원 (대상 100만 원 1명, 최우수상 50만 원 3명, 우수상 30만 원 5명, 부스터상 10만 원 10명)",
+      "prize_short": "총 500만 원",
+      "fit": "짧은 영상이라 AI 영상 도구를 처음 써 보는 1학년도 부담이 적어요.",
+      "url": "https://www.ybmbooksam.com/html/event/booster_ai_2027/index.html?eventSeq=10116",
+      "source": "주최 페이지",
+      "verified": "2026-12-16",
+      "closed": false
+    },
+    {
+      "name": "NEXMUSE 2027 글로벌 AI 뮤직비디오 공모전",
+      "host": "NEXMUSE",
+      "areas": [
+        "AI 콘텐츠",
+        "영상",
+        "음악"
+      ],
+      "opened": "2026-09-21T00:00:00+09:00",
+      "deadline": "2027-01-31T23:59:59+09:00",
+      "who": "누구나 (글로벌 공모, 일반부·학생부로 나눠 시상)",
+      "elig": "ok",
+      "elig_why": "참가 제한이 없는 글로벌 공모라 1학년도 낼 수 있어요. 일반부·학생부 구분 기준은 원문에서 확인하세요.",
+      "team": "확인 필요",
+      "team_min": null,
+      "team_max": null,
+      "what": "제공되는 AI 아이돌 캐릭터 24명 중 하나를 골라 생성형 AI로 음악과 뮤직비디오를 만들어요.",
+      "submit": "AI 뮤직비디오 (홈페이지 참가 신청)",
+      "prize": "총상금 2,100만 원, 32개 수상",
+      "prize_short": "총 2,100만 원",
+      "fit": "AI 음악·영상 도구를 같이 써 보고 싶은 1학년에게 맞아요.",
+      "url": "https://nexmuse.kr/about",
+      "source": "주최 페이지",
+      "verified": "2026-12-16",
+      "closed": false
     }
   ]
 }
