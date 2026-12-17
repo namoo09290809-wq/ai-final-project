@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -55,7 +55,7 @@
       "fit": "사진·영상을 다루는 AI를 처음 써 보기 좋아요. 플랫폼을 쓰는 대회라 모델을 처음부터 만들 필요는 없어요.",
       "url": "https://bdai.co.kr/lectures/contest/18/",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "team_min": 1,
       "team_max": 4
     },
@@ -78,7 +78,7 @@
       "fit": "파이썬을 조금 할 줄 알면 도전해 볼 만해요. 제출물이 많으니 일찍 시작하세요.",
       "url": "https://linkareer.com/activity/369171",
       "source": "링커리어 공고 (신청은 AIFactory·Luma)",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "team_min": null,
       "team_max": null
     },
@@ -127,7 +127,7 @@
       "fit": "AI로 앱을 만들어 보는 대회라 개발 경험이 적어도 시작할 수 있어요. 선착순이라 신청을 서두르세요.",
       "url": "https://challenge.aladdinx.app/",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "team_min": 1,
       "team_max": 1
     },
@@ -174,7 +174,7 @@
       "prize_short": "총 1,500만 원",
       "url": "https://www.sjcu.ac.kr/aispark/main/index.asp",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "team_min": 1,
       "team_max": 3
     },
@@ -195,7 +195,7 @@
       "prize_short": "총 5천만 원",
       "url": "https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "team_min": 1,
       "team_max": null
     },
@@ -391,7 +391,7 @@
       "fit": "AI 음악·영상 도구를 같이 써 보고 싶은 1학년에게 맞아요.",
       "url": "https://nexmuse.kr/about",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -416,7 +416,7 @@
       "fit": "전공 기초가 필요한 대회라 팀원을 구해 도전하거나 경험 삼아 보세요.",
       "url": "https://linkareer.com/activity/371415",
       "source": "링커리어 공고",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -440,7 +440,7 @@
       "fit": "영상 편집 경험 없이도 AI 도구로 가볍게 도전할 수 있어요.",
       "url": "https://linkareer.com/activity/369646",
       "source": "링커리어 공고",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -464,7 +464,7 @@
       "fit": "코딩 없이 기획서만 내면 돼서 1학년 팀이 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/370190",
       "source": "링커리어 공고",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -490,7 +490,7 @@
       "fit": "AI 영상 제작에 도전해 보고 싶은 만 19세 이상 1학년에게 맞아요.",
       "url": "https://linkareer.com/activity/371712",
       "source": "링커리어 공고",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -514,7 +514,7 @@
       "prize_short": "최대 5만 달러",
       "url": "https://reelflix.app/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     },
     {
@@ -538,7 +538,7 @@
       "prize_short": "대상 300만 원",
       "url": "https://scenedramas.com/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-17",
+      "verified": "2026-12-18",
       "closed": false
     }
   ]
