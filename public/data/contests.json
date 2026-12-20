@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -55,7 +55,7 @@
       "fit": "사진·영상을 다루는 AI를 처음 써 보기 좋아요. 플랫폼을 쓰는 대회라 모델을 처음부터 만들 필요는 없어요.",
       "url": "https://bdai.co.kr/lectures/contest/18/",
       "source": "주최 페이지",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "team_min": 1,
       "team_max": 4
     },
@@ -78,7 +78,7 @@
       "fit": "파이썬을 조금 할 줄 알면 도전해 볼 만해요. 제출물이 많으니 일찍 시작하세요.",
       "url": "https://linkareer.com/activity/369171",
       "source": "링커리어 공고 (신청은 AIFactory·Luma)",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "team_min": null,
       "team_max": null
     },
@@ -129,7 +129,8 @@
       "source": "주최 페이지",
       "verified": "2026-12-20",
       "team_min": 1,
-      "team_max": 1
+      "team_max": 1,
+      "closed": true
     },
     {
       "name": "2026 국가시범도시 AI 아이디어·기술 공모전 (국민 아이디어 부문)",
@@ -176,7 +177,8 @@
       "source": "주최 페이지",
       "verified": "2026-12-20",
       "team_min": 1,
-      "team_max": 3
+      "team_max": 3,
+      "closed": true
     },
     {
       "name": "뉴테이크 AI 영상 공모전 NEW TAKE ON AI",
@@ -195,7 +197,7 @@
       "prize_short": "총 5천만 원",
       "url": "https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05",
       "source": "주최 페이지",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "team_min": 1,
       "team_max": null
     },
@@ -366,7 +368,7 @@
       "url": "https://www.ybmbooksam.com/html/event/booster_ai_2027/index.html?eventSeq=10116",
       "source": "주최 페이지",
       "verified": "2026-12-20",
-      "closed": false
+      "closed": true
     },
     {
       "name": "NEXMUSE 2027 글로벌 AI 뮤직비디오 공모전",
@@ -391,7 +393,7 @@
       "fit": "AI 음악·영상 도구를 같이 써 보고 싶은 1학년에게 맞아요.",
       "url": "https://nexmuse.kr/about",
       "source": "주최 페이지",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -416,7 +418,7 @@
       "fit": "전공 기초가 필요한 대회라 팀원을 구해 도전하거나 경험 삼아 보세요.",
       "url": "https://linkareer.com/activity/371415",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -440,7 +442,7 @@
       "fit": "영상 편집 경험 없이도 AI 도구로 가볍게 도전할 수 있어요.",
       "url": "https://linkareer.com/activity/369646",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -464,7 +466,7 @@
       "fit": "코딩 없이 기획서만 내면 돼서 1학년 팀이 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/370190",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -490,7 +492,7 @@
       "fit": "AI 영상 제작에 도전해 보고 싶은 만 19세 이상 1학년에게 맞아요.",
       "url": "https://linkareer.com/activity/371712",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -514,7 +516,7 @@
       "prize_short": "최대 5만 달러",
       "url": "https://reelflix.app/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -538,7 +540,7 @@
       "prize_short": "대상 300만 원",
       "url": "https://scenedramas.com/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -564,7 +566,7 @@
       "fit": "AI 영상 도구를 써 본 1학년이 가볍게 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/372188",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -590,7 +592,7 @@
       "fit": "이미지 생성 AI를 써 본 1학년이 짧게 만들어 내기 좋아요.",
       "url": "https://linkareer.com/activity/370102",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
       "closed": false
     },
     {
@@ -616,7 +618,33 @@
       "fit": "AI 영상 도구를 처음 써 보면서 역사 주제 하나를 깊게 파 보기 좋아요.",
       "url": "https://linkareer.com/activity/365114",
       "source": "링커리어 공고",
-      "verified": "2026-12-20",
+      "verified": "2026-12-21",
+      "closed": false
+    },
+    {
+      "name": "[키움증권] 제1회 AI 트레이딩 에이전트 해커톤",
+      "host": "키움증권",
+      "areas": [
+        "AI 개발",
+        "해커톤"
+      ],
+      "opened": "2026-12-17T00:00:00+09:00",
+      "deadline": "2027-01-22T23:59:59+09:00",
+      "no_time": true,
+      "who": "국내 대학(원) 재학생·휴학생·수료생·졸업유예생 (졸업생 제외), 전공·코딩 경험 무관",
+      "elig": "ok",
+      "elig_why": "대학생이 대상이고 전공·코딩 경험을 묻지 않아 1학년도 참가할 수 있어요.",
+      "team": "개인 또는 최대 3인 팀",
+      "team_min": 1,
+      "team_max": 3,
+      "what": "스스로 투자하는 AI 에이전트를 만드는 해커톤이에요. 팀마다 LLM 크레딧을 무료로 제공해요.",
+      "submit": "참가 신청 후 제안서 제출 (코드는 필요 없음)",
+      "prize": "총 1,000만 원 (1등 500만·2등 300만·3등 200만 원), 우수자 키움증권 체험형 인턴 기회",
+      "prize_short": "1,000만 원",
+      "fit": "코딩 경험이 없어도 되고 첫 단계는 제안서만 내면 돼서 1학년이 도전하기 좋아요.",
+      "url": "https://linkareer.com/activity/371394",
+      "source": "링커리어 공고",
+      "verified": "2026-12-21",
       "closed": false
     }
   ]
