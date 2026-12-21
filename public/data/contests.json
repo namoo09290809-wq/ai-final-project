@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "areas": [
     "AI 개발",
     "앱·서비스 개발",
@@ -55,7 +55,7 @@
       "fit": "사진·영상을 다루는 AI를 처음 써 보기 좋아요. 플랫폼을 쓰는 대회라 모델을 처음부터 만들 필요는 없어요.",
       "url": "https://bdai.co.kr/lectures/contest/18/",
       "source": "주최 페이지",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "team_min": 1,
       "team_max": 4
     },
@@ -80,7 +80,8 @@
       "source": "링커리어 공고 (신청은 AIFactory·Luma)",
       "verified": "2026-12-21",
       "team_min": null,
-      "team_max": null
+      "team_max": null,
+      "closed": true
     },
     {
       "name": "CUBE 2027 AI 신약 설계 공모전 (챌린지 리그)",
@@ -102,7 +103,7 @@
       "fit": "생명과학에 관심 있는 1학년에게 맞아요. 코딩보다 과제 이해가 더 중요해요.",
       "url": "https://www.wevity.com/?c=find&s=1&gbn=view&ix=112696",
       "source": "위비티 공고 (공식: tech.curieus.net/cube2027)",
-      "verified": "2026-12-10",
+      "verified": "2026-12-22",
       "team_min": 1,
       "team_max": 3
     },
@@ -197,7 +198,7 @@
       "prize_short": "총 5천만 원",
       "url": "https://aikive.com/event/801d4e8cf26949ddba0ed968517f1e05",
       "source": "주최 페이지",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "team_min": 1,
       "team_max": null
     },
@@ -289,7 +290,7 @@
       "fit": "바이브코딩으로 웹 서비스를 만들어 보고 싶은 1학년에게 좋아요. 첫 단계는 기획서만 내면 돼요.",
       "url": "https://daker.ai/public/hackathons/dacon-human-in-the-loop-2026",
       "source": "데이커 대회 페이지",
-      "verified": "2026-12-16",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -315,7 +316,7 @@
       "fit": "파이썬과 텍스트 분류를 배워 보기 좋은 주제예요. 영어 공고예요.",
       "url": "https://www.kaggle.com/competitions/name-that-llm",
       "source": "Kaggle 대회 페이지",
-      "verified": "2026-12-16",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -341,7 +342,7 @@
       "fit": "수학·알고리즘 퍼즐을 좋아하면 도전해 볼 만해요. 영어 공고예요.",
       "url": "https://www.kaggle.com/competitions/santa-2026",
       "source": "Kaggle 대회 페이지",
-      "verified": "2026-12-16",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -393,7 +394,7 @@
       "fit": "AI 음악·영상 도구를 같이 써 보고 싶은 1학년에게 맞아요.",
       "url": "https://nexmuse.kr/about",
       "source": "주최 페이지",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -418,7 +419,7 @@
       "fit": "전공 기초가 필요한 대회라 팀원을 구해 도전하거나 경험 삼아 보세요.",
       "url": "https://linkareer.com/activity/371415",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -442,7 +443,7 @@
       "fit": "영상 편집 경험 없이도 AI 도구로 가볍게 도전할 수 있어요.",
       "url": "https://linkareer.com/activity/369646",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -466,7 +467,7 @@
       "fit": "코딩 없이 기획서만 내면 돼서 1학년 팀이 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/370190",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -492,7 +493,7 @@
       "fit": "AI 영상 제작에 도전해 보고 싶은 만 19세 이상 1학년에게 맞아요.",
       "url": "https://linkareer.com/activity/371712",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -516,7 +517,7 @@
       "prize_short": "최대 5만 달러",
       "url": "https://reelflix.app/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -540,7 +541,7 @@
       "prize_short": "대상 300만 원",
       "url": "https://scenedramas.com/competition",
       "source": "주최 페이지",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -566,7 +567,7 @@
       "fit": "AI 영상 도구를 써 본 1학년이 가볍게 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/372188",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -592,7 +593,7 @@
       "fit": "이미지 생성 AI를 써 본 1학년이 짧게 만들어 내기 좋아요.",
       "url": "https://linkareer.com/activity/370102",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -618,7 +619,7 @@
       "fit": "AI 영상 도구를 처음 써 보면서 역사 주제 하나를 깊게 파 보기 좋아요.",
       "url": "https://linkareer.com/activity/365114",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
       "closed": false
     },
     {
@@ -644,7 +645,57 @@
       "fit": "코딩 경험이 없어도 되고 첫 단계는 제안서만 내면 돼서 1학년이 도전하기 좋아요.",
       "url": "https://linkareer.com/activity/371394",
       "source": "링커리어 공고",
-      "verified": "2026-12-21",
+      "verified": "2026-12-22",
+      "closed": false
+    },
+    {
+      "name": "[VIVID] AI 영상 창작 공모전 RE:PLAY 2.5",
+      "host": "VIVID",
+      "areas": [
+        "AI 콘텐츠",
+        "영상"
+      ],
+      "opened": "2026-12-21T14:00:00+09:00",
+      "deadline": "2027-01-11T11:00:00+09:00",
+      "who": "AI에 관심 있는 누구나 (만 15세 이상, 개인 또는 팀)",
+      "elig": "ok",
+      "elig_why": "만 15세 이상이면 참가할 수 있어서 1학년도 지원할 수 있어요.",
+      "team": "개인 또는 팀 (인원 표기 없음)",
+      "team_min": 1,
+      "team_max": null,
+      "what": "VIVID 숏드라마 IP 세 작품을 소재로 네 가지 미션(리장르·밈 영상 등) 중 골라 AI 영상을 만들어요.",
+      "submit": "세로 9:16, 720p 이상 AI 영상 (리장르 60초 이상, 밈 미션 15초 이상). VIVID 공모전 페이지에서 제출",
+      "prize": "총상금 800만 원 (20명). 리장르 1위 250만 원 등",
+      "prize_short": "총 800만 원",
+      "fit": "AI 영상 도구를 써 본 1학년이 짧은 영상으로 가볍게 도전하기 좋아요.",
+      "url": "https://linkareer.com/activity/372238",
+      "source": "링커리어 공고",
+      "verified": "2026-12-22",
+      "closed": false
+    },
+    {
+      "name": "대성 AI영상광고 공모전",
+      "host": "대성쎌틱에너시스·대성히트에너시스",
+      "areas": [
+        "AI 콘텐츠",
+        "영상"
+      ],
+      "opened": "2026-12-21T00:00:00+09:00",
+      "deadline": "2027-01-17T23:59:00+09:00",
+      "who": "만 14세 이상 누구나 (개인·팀·제작사)",
+      "elig": "ok",
+      "elig_why": "만 14세 이상이면 참가할 수 있어서 1학년도 지원할 수 있어요.",
+      "team": "개인·팀·제작사 (팀 인원 제한 없음)",
+      "team_min": 1,
+      "team_max": null,
+      "what": "대성 보일러·공기열 히트펌프 중 한 부문을 골라 생성형 AI로 광고 영상이나 숏폼을 만들어요.",
+      "submit": "AI 영상광고(16:9, 30초 이상) 또는 숏폼(9:16, 10초~1분) MP4, SNS 전체 공개 후 URL을 Google Form으로 제출. 생성형 AI 비율 80% 이상",
+      "prize": "총상금 2,000만 원 (9편). 종합대상 1,000만 원",
+      "prize_short": "총 2,000만 원",
+      "fit": "광고 영상으로 AI 영상 실력을 보여 주기 좋아요. 참가비는 원문에 언급 없음 - 확인 필요.",
+      "url": "https://linkareer.com/activity/372611",
+      "source": "링커리어 공고",
+      "verified": "2026-12-22",
       "closed": false
     }
   ]
